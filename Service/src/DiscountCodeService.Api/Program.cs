@@ -1,6 +1,20 @@
+using Microsoft.EntityFrameworkCore;
+using DiscountCodeService.Infrastructure.Data;
+using Serilog;
+
 var builder = WebApplication.CreateBuilder(args);
 
+Log.Logger = new LoggerConfiguration()
+    .MinimumLevel.Debug()
+    .WriteTo.Console()
+    .CreateLogger();
+
+builder.Host.UseSerilog();
+
 builder.Services.AddGrpc();
+
+builder.Services.AddDbContext<DiscountCodeContext>(options =>
+    options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 var app = builder.Build();
 
