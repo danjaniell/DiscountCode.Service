@@ -9,6 +9,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DiscountCodeService.Api", "
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DiscountCodeService.Core", "src\DiscountCodeService.Core\DiscountCodeService.Core.csproj", "{CC0924CC-F172-4FA9-BBBB-313EB688E017}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DiscountCodeService.Infrastructure", "src\DiscountCodeService.Infrastructure\DiscountCodeService.Infrastructure.csproj", "{014B9817-ECD6-4C58-9534-3E2E2957C67F}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -43,6 +45,18 @@ Global
 		{CC0924CC-F172-4FA9-BBBB-313EB688E017}.Release|x64.Build.0 = Release|Any CPU
 		{CC0924CC-F172-4FA9-BBBB-313EB688E017}.Release|x86.ActiveCfg = Release|Any CPU
 		{CC0924CC-F172-4FA9-BBBB-313EB688E017}.Release|x86.Build.0 = Release|Any CPU
+		{014B9817-ECD6-4C58-9534-3E2E2957C67F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{014B9817-ECD6-4C58-9534-3E2E2957C67F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{014B9817-ECD6-4C58-9534-3E2E2957C67F}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{014B9817-ECD6-4C58-9534-3E2E2957C67F}.Debug|x64.Build.0 = Debug|Any CPU
+		{014B9817-ECD6-4C58-9534-3E2E2957C67F}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{014B9817-ECD6-4C58-9534-3E2E2957C67F}.Debug|x86.Build.0 = Debug|Any CPU
+		{014B9817-ECD6-4C58-9534-3E2E2957C67F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{014B9817-ECD6-4C58-9534-3E2E2957C67F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{014B9817-ECD6-4C58-9534-3E2E2957C67F}.Release|x64.ActiveCfg = Release|Any CPU
+		{014B9817-ECD6-4C58-9534-3E2E2957C67F}.Release|x64.Build.0 = Release|Any CPU
+		{014B9817-ECD6-4C58-9534-3E2E2957C67F}.Release|x86.ActiveCfg = Release|Any CPU
+		{014B9817-ECD6-4C58-9534-3E2E2957C67F}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -50,5 +64,6 @@ Global
 	GlobalSection(NestedProjects) = preSolution
 		{59F24F17-1886-46AB-9FED-271359F0FC88} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 		{CC0924CC-F172-4FA9-BBBB-313EB688E017} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
+		{014B9817-ECD6-4C58-9534-3E2E2957C67F} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 	EndGlobalSection
 EndGlobal
