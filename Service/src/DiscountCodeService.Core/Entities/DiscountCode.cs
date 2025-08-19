@@ -1,4 +1,4 @@
-﻿namespace DiscountCodeService.Core.Models;
+﻿namespace DiscountCodeService.Core.Entities;
 
 public class DiscountCode
 {
