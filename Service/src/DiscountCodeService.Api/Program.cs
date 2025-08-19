@@ -1,33 +1,17 @@
+using DiscountCodeService.Api;
 using DiscountCodeService.Api.Services;
-using DiscountCodeService.Core.Interfaces;
-using DiscountCodeService.Core.Services;
-using DiscountCodeService.Core.Validators;
+using DiscountCodeService.Core;
+using DiscountCodeService.Infrastructure;
 using DiscountCodeService.Infrastructure.Data;
-using DiscountCodeService.Infrastructure.Repositories;
-using FluentValidation;
 using Microsoft.EntityFrameworkCore;
-using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
 
-Log.Logger = new LoggerConfiguration()
-    .MinimumLevel.Debug()
-    .WriteTo.Console()
-    .CreateLogger();
+builder.AddApplicationServices();
 
-builder.Host.UseSerilog();
+builder.Services.AddInfraServices(builder.Configuration);
 
-builder.Services.AddGrpc();
-
-builder.Services.AddDbContext<DiscountCodeContext>(options =>
-    options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
-
-builder.Services.AddValidatorsFromAssemblyContaining<GenerateCodesRequestValidator>();
-
-builder.Services.AddScoped<IDiscountCodeService, DiscountCodeApplicationService>();
-
-builder.Services.AddScoped<ICodeGenerator, RandomCodeGenerator>();
-builder.Services.AddScoped<IDiscountCodeRepository, DiscountCodeRepository>();
+builder.Services.AddCoreServices();
 
 var app = builder.Build();
 
