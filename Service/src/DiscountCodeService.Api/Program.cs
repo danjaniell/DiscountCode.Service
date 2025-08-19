@@ -1,5 +1,7 @@
-using Microsoft.EntityFrameworkCore;
+using DiscountCodeService.Core.Interfaces;
+using DiscountCodeService.Core.Services;
 using DiscountCodeService.Infrastructure.Data;
+using Microsoft.EntityFrameworkCore;
 using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -15,6 +17,8 @@ builder.Services.AddGrpc();
 
 builder.Services.AddDbContext<DiscountCodeContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+builder.Services.AddScoped<ICodeGenerator, RandomCodeGenerator>();
 
 var app = builder.Build();
 
