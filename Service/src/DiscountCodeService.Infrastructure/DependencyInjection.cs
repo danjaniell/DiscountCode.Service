@@ -16,5 +16,7 @@ public static class DependencyInjection
             options.UseNpgsql(configuration.GetConnectionString("DefaultConnection")));
 
         services.AddScoped<IDiscountCodeRepository, DiscountCodeRepository>();
+
+        services.AddHealthChecks().AddDbContextCheck<DiscountCodeContext>();
     }
 }
