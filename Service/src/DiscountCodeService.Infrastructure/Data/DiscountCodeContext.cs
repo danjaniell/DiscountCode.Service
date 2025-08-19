@@ -1,4 +1,4 @@
-﻿using DiscountCodeService.Core.Models;
+﻿using DiscountCodeService.Core.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace DiscountCodeService.Infrastructure.Data;
