@@ -40,28 +40,48 @@ public class DiscountCodeApplicationServiceTests
     {
         // Arrange
         var request = TestDataGenerator.ValidGenerateRequest();
-        var generatedCodes = new List<string> { "CODE001", "CODE002", "CODE003" };
+        var totalCount = (int)request.Count;
+
+        var allGeneratedCodes = new List<string>();
+        var batchSize = 100;
+        var numBatches = (int)Math.Ceiling((double)totalCount / batchSize);
+
+        for (int i = 0; i < numBatches; i++)
+        {
+            var batch = Enumerable.Range(1, totalCount)
+                                  .Select(n => $"CODE{(allGeneratedCodes.Count + n):D3}")
+                                  .ToList();
+            allGeneratedCodes.AddRange(batch);
+        }
 
         _mockGenerateValidator
             .Setup(v => v.ValidateAsync(request, default))
             .ReturnsAsync(new ValidationResult());
 
+        var batchIndex = 0;
         _mockCodeGenerator
             .Setup(g => g.GenerateBatch(It.IsAny<int>(), It.IsAny<int>()))
-            .Returns(generatedCodes);
+            .Returns(() =>
+            {
+                var batch = allGeneratedCodes.GetRange(batchIndex * batchSize, totalCount).ToList();
+                batchIndex++;
+                return batch;
+            });
 
         _mockRepository
-            .Setup(r => r.TryInsertCodes(generatedCodes))
-            .ReturnsAsync(generatedCodes);
+            .Setup(r => r.TryInsertCodes(It.IsAny<List<string>>()))
+            .ReturnsAsync((List<string> codes) => codes);
 
         // Act
         var result = await _service.GenerateCodesAsync(request);
 
         // Assert
         result.Success.ShouldBeTrue();
-        result.Codes.ShouldBe(generatedCodes);
+        result.Codes.Count.ShouldBe(totalCount);
+        result.Codes.ShouldBe(allGeneratedCodes);
         result.ErrorMessage.ShouldBeNull();
     }
+
 
     [Fact]
     public async Task GenerateCodesAsync_WhenValidationFails_ThenShouldReturnFailure()
