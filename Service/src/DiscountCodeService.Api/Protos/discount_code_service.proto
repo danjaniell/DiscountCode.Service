@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+option csharp_namespace = "DiscountCodeService.Api.Protos";
+
+package discountcode.v1;
+
+service DiscountCodeService {
+  rpc GenerateCodes(GenerateRequest) returns (GenerateResponse);
+  rpc UseCode(UseCodeRequest) returns (UseCodeResponse);
+}
+
+message GenerateRequest {
+  uint32 count = 1;
+  uint32 length = 2;
+}
+
+message GenerateResponse {
+  bool result = 1;
+  repeated string codes = 2;
+  string error_message = 3;
+}
+
+message UseCodeRequest {
+  string code = 1;
+}
+
+message UseCodeResponse {
+  uint32 result = 1;
+  string error_message = 2;
+}
