@@ -100,6 +100,8 @@ docker compose up --build -d
 docker compose down -v
 ```
 
+Make sure to create and configure the .env (.env.sample was provided)
+
 The service will be available on:
 - gRPC: localhost:5095
 - HTTP: localhost:5085
