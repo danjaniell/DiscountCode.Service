@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  discountcode-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: discountcode-api
+    ports:
+      - "${API_PORT}:8080"
+      - "${GRPC_PORT}:8081"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Host=postgres-db;Database=${POSTGRES_DB};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD};Port=5432
+      - ASPNETCORE_URLS=http://+:8080
+    depends_on:
+      postgres-db:
+        condition: service_healthy
+    networks:
+      - discountcode-network
+    restart: unless-stopped
+
+  postgres-db:
+    image: postgres:latest
+    container_name: postgres-db
+    environment:
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_DB=${POSTGRES_DB}
+    ports:
+      - "${POSTGRES_PORT}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - discountcode-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  postgres-data:
+    driver: local
+
+networks:
+  discountcode-network:
+    driver: bridge
